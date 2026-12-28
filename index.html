@@ -1,0 +1,121 @@
+index.html<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Wireless Network Encryption Analyzer</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin: 0;
+            padding: 0;
+        }
+
+        h1 {
+            background-color: #007bff;
+            color: white;
+            padding: 15px;
+        }
+
+        #networkTable {
+            margin: 20px auto;
+            border-collapse: collapse;
+            width: 80%;
+        }
+
+        #networkTable th,
+        #networkTable td {
+            border: 1px solid #ddd;
+            padding: 8px;
+        }
+
+        #networkTable th {
+            background-color: #f2f2f2;
+            text-align: left;
+        }
+
+        .secure {
+            color: green;
+        }
+
+        .insecure {
+            color: red;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Wireless Network Encryption Analyzer</h1>
+
+    <button onclick="scanNetworks()">Scan for Networks</button>
+
+    <table id="networkTable">
+
+        <thead>
+            <tr>
+                <th>SSID</th>
+                <th>Encryption Type</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+
+        <tbody id="networkList"></tbody>
+
+    </table>
+
+
+    <script>
+
+        // Dummy function to simulate network scan and encryption check
+        function scanNetworks() {
+
+            // Example data simulating network scan results
+            const networks = [
+                {
+                    ssid: "HomeNetwork",
+                    encryption: "WPA3",
+                    status: "Secure"
+                },
+                {
+                    ssid: "GuestNetwork",
+                    encryption: "WEP",
+                    status: "Insecure"
+                },
+                {
+                    ssid: "OfficeNetwork",
+                    encryption: "WPA2",
+                    status: "Secure"
+                }
+            ];
+
+            const networkList = document.getElementById("networkList");
+
+            networkList.innerHTML = ""; // Clear existing rows
+
+            networks.forEach(network => {
+
+                const row = document.createElement("tr");
+
+                row.innerHTML = `
+                    <td>${network.ssid}</td>
+                    <td>${network.encryption}</td>
+                    <td class="${network.status === 'Secure' ? 'secure' : 'insecure'}">
+                        ${network.status}
+                    </td>
+                `;
+
+                networkList.appendChild(row);
+
+            });
+        }
+
+    </script>
+
+</body>
+
+</html>
